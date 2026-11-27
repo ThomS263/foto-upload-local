@@ -100,7 +100,7 @@ PlasmoidItem {
         RowLayout {
             visible: root.online
             Layout.fillWidth: true
-            Image { source: root.serverUrl + "/local-qr.png"; sourceSize.width: 92; sourceSize.height: 92; Layout.preferredWidth: 92; Layout.preferredHeight: 92 }
+            Image { source: root.online ? root.serverUrl + "/local-qr.png" : ""; sourceSize.width: 92; sourceSize.height: 92; Layout.preferredWidth: 92; Layout.preferredHeight: 92 }
             ColumnLayout {
                 QQC2.Label { text: root.fileCount + " Dateien"; font.bold: true }
                 QQC2.Label { text: root.albumCount + " aktive Alben" }

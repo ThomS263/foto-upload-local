@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-version="0.3.0"
+version="0.4.0"
 mkdir -p "$root/dist"
 (
   cd "$root/plasmoid/package"
