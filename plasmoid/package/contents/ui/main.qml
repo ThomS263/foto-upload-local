@@ -6,29 +6,90 @@ import org.kde.plasma.plasmoid
 
 PlasmoidItem {
     id: root
-    width: 320
-    height: 260
+    width: 360
+    height: 340
     property bool online: false
+    property bool checking: false
+    property string message: "Noch nicht geprüft"
+    readonly property string serverUrl: {
+        let value = Plasmoid.configuration.serverUrl.trim()
+        while (value.endsWith("/")) value = value.slice(0, -1)
+        return value || "http://127.0.0.1:8080"
+    }
+
     function checkServer() {
+        checking = true
         const request = new XMLHttpRequest()
-        request.timeout = 1500
+        request.timeout = 2500
         request.onreadystatechange = function() {
-            if (request.readyState === XMLHttpRequest.DONE)
-                root.online = request.status === 200
+            if (request.readyState !== XMLHttpRequest.DONE) return
+            checking = false
+            online = request.status === 200
+            message = online ? "Server erreichbar" : "Server nicht erreichbar"
         }
-        request.open("GET", "http://127.0.0.1:8080/health")
+        request.onerror = function() {
+            checking = false
+            online = false
+            message = "Server nicht erreichbar"
+        }
+        request.open("GET", serverUrl + "/health")
         request.send()
     }
+
     Component.onCompleted: checkServer()
+    onServerUrlChanged: checkServer()
     Timer { interval: 5000; running: true; repeat: true; onTriggered: root.checkServer() }
-    compactRepresentation: Kirigami.Icon { source: root.online ? "folder-pictures-symbolic" : "folder-pictures" }
+
+    compactRepresentation: Item {
+        Kirigami.Icon { anchors.fill: parent; anchors.margins: Math.max(2, Math.round(parent.width * .12)); source: "folder-pictures-symbolic" }
+        Rectangle {
+            width: Math.max(7, parent.width * .24); height: width; radius: width / 2
+            anchors.right: parent.right; anchors.bottom: parent.bottom
+            color: root.online ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.negativeTextColor
+            border.width: 1; border.color: Kirigami.Theme.backgroundColor
+        }
+    }
+
     fullRepresentation: ColumnLayout {
-        anchors.fill: parent; anchors.margins: Kirigami.Units.largeSpacing
-        Kirigami.Heading { text: "Foto-Upload Local" }
-        QQC2.Label { text: root.online ? "● Server läuft" : "○ Server ist gestoppt"; color: root.online ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.neutralTextColor }
-        QQC2.Label { text: "Starte zuerst die Desktop-App. Danach können Gäste den QR-Code scannen."; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+        anchors.fill: parent
+        anchors.margins: Kirigami.Units.largeSpacing
+        spacing: Kirigami.Units.largeSpacing
+        RowLayout {
+            Layout.fillWidth: true
+            Kirigami.Icon { source: "folder-pictures-symbolic"; Layout.preferredWidth: 42; Layout.preferredHeight: 42 }
+            ColumnLayout {
+                spacing: 0
+                Kirigami.Heading { text: "Foto-Upload Local"; level: 2 }
+                QQC2.Label { text: "Lokaler Foto-Server"; opacity: .7 }
+            }
+        }
+        Rectangle {
+            Layout.fillWidth: true; Layout.preferredHeight: 72
+            radius: Kirigami.Units.cornerRadius
+            color: Kirigami.Theme.alternateBackgroundColor
+            RowLayout {
+                anchors.fill: parent; anchors.margins: Kirigami.Units.largeSpacing
+                Rectangle { width: 13; height: 13; radius: 7; color: root.online ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.negativeTextColor }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    QQC2.Label { text: root.checking ? "Verbindung wird geprüft …" : root.message; font.bold: true }
+                    QQC2.Label { text: root.serverUrl; opacity: .7; elide: Text.ElideMiddle; Layout.fillWidth: true }
+                }
+                QQC2.BusyIndicator { running: root.checking; visible: running; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }
+            }
+        }
+        QQC2.Label {
+            Layout.fillWidth: true
+            text: root.online ? "Gäste können jetzt den QR-Code in der Desktop-App scannen." : "Starte die Desktop-App und drücke dort „Event starten“."
+            wrapMode: Text.WordWrap
+        }
         Item { Layout.fillHeight: true }
-        QQC2.Button { text: "Foto-Upload öffnen"; enabled: root.online; Layout.fillWidth: true; onClicked: Qt.openUrlExternally("http://127.0.0.1:8080") }
-        QQC2.Button { text: "Status aktualisieren"; Layout.fillWidth: true; onClicked: root.checkServer() }
+        GridLayout {
+            columns: 2; Layout.fillWidth: true
+            QQC2.Button { text: "Desktop-App starten"; icon.name: "system-run"; Layout.fillWidth: true; onClicked: Qt.openUrlExternally("applications:org.thoms263.FotoUploadLocal.desktop") }
+            QQC2.Button { text: "Aktualisieren"; icon.name: "view-refresh"; Layout.fillWidth: true; onClicked: root.checkServer() }
+            QQC2.Button { text: "Upload-Seite"; icon.name: "internet-web-browser"; enabled: root.online; Layout.fillWidth: true; onClicked: Qt.openUrlExternally(root.serverUrl) }
+            QQC2.Button { text: "Verwaltung"; icon.name: "configure"; enabled: root.online; Layout.fillWidth: true; onClicked: Qt.openUrlExternally(root.serverUrl + "/admin") }
+        }
     }
 }

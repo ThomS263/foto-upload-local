@@ -1,6 +1,6 @@
 # Foto-Upload Local
 
-![Foto-Upload Local Desktop-App](docs/screenshots/desktop-app.png)
+<img src="docs/screenshots/desktop-app.png" width="900" alt="Foto-Upload Local Desktop-App">
 
 Foto-Upload Local startet die bewährte Foto-Upload-Webanwendung direkt auf einem Linux-Laptop. Gäste im selben WLAN scannen den angezeigten QR-Code und laden ihre Bilder ohne Cloud hoch.
 
@@ -12,7 +12,7 @@ cd foto-upload-local
 ./install.sh
 ```
 
-Danach **Foto-Upload Local** im Anwendungsmenü starten. Das Plasma-Widget kann über „Miniprogramme hinzufügen“ auf den Desktop oder ins Panel gelegt werden.
+Danach **Foto-Upload Local** im Anwendungsmenü starten. Das Plasma-Widget kann über „Miniprogramme hinzufügen“ auf den Desktop oder ins Panel gelegt werden. Es zeigt den Serverstatus, startet die Desktop-App und öffnet Upload-Seite oder Verwaltung. Die Serveradresse ist in den Widget-Einstellungen änderbar.
 
 ## Ablauf
 

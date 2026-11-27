@@ -2,12 +2,12 @@
   "KPlugin": {
     "Authors": [{"Name": "ThomS263"}],
     "Category": "Online Services",
-    "Description": "Open and monitor Foto-Upload Local",
+    "Description": "Start, open and monitor Foto-Upload Local",
     "Icon": "folder-pictures-symbolic",
     "Id": "org.thoms263.fotouploadlocal",
     "License": "AGPL-3.0-or-later",
     "Name": "Foto-Upload Local",
-    "Version": "0.1.0",
+    "Version": "0.2.0",
     "Website": "https://github.com/ThomS263/foto-upload-local"
   },
   "KPackageStructure": "Plasma/Applet",
