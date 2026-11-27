@@ -4,13 +4,18 @@
 
 Foto-Upload Local startet die bewährte Foto-Upload-Webanwendung direkt auf einem Linux-Laptop. Gäste im selben WLAN scannen den angezeigten QR-Code und laden ihre Bilder ohne Cloud hoch.
 
+Version 0.3 verwendet Qt/Kirigami und bietet System-Tray, Schlafsperre, Netzwerkdiagnose, Albumverwaltung und Live-Statistiken. Das Plasma-Widget zeigt QR-Code und Uploadzahlen über die lokale Serveradresse.
+
 ## Installation unter KDE Plasma 6
 
 ```bash
+sudo apt install python3-venv qml6-module-org-kde-kirigami
 git clone https://github.com/ThomS263/foto-upload-local.git
 cd foto-upload-local
 ./install.sh
 ```
+
+Auf anderen Distributionen werden entsprechend Python 3, Qt 6, Kirigami 6 und `kpackagetool6` benötigt. Das Installationsskript prüft Kirigami auf Debian/Ubuntu und zeigt bei einer fehlenden Abhängigkeit den passenden Befehl an.
 
 Danach **Foto-Upload Local** im Anwendungsmenü starten. Das Plasma-Widget kann über „Miniprogramme hinzufügen“ auf den Desktop oder ins Panel gelegt werden. Es zeigt den Serverstatus, startet die Desktop-App und öffnet Upload-Seite oder Verwaltung. Die Serveradresse ist in den Widget-Einstellungen änderbar.
 

@@ -11,6 +11,8 @@ PlasmoidItem {
     property bool online: false
     property bool checking: false
     property string message: "Noch nicht geprüft"
+    property int fileCount: 0
+    property int albumCount: 0
     readonly property string serverUrl: {
         let value = Plasmoid.configuration.serverUrl.trim()
         while (value.endsWith("/")) value = value.slice(0, -1)
@@ -26,6 +28,18 @@ PlasmoidItem {
             checking = false
             online = request.status === 200
             message = online ? "Server erreichbar" : "Server nicht erreichbar"
+            if (online) {
+                const stats = new XMLHttpRequest()
+                stats.onreadystatechange = function() {
+                    if (stats.readyState === XMLHttpRequest.DONE && stats.status === 200) {
+                        const data = JSON.parse(stats.responseText)
+                        root.fileCount = data.files || 0
+                        root.albumCount = data.albums || 0
+                    }
+                }
+                stats.open("GET", serverUrl + "/local-status.json")
+                stats.send()
+            }
         }
         request.onerror = function() {
             checking = false
@@ -82,6 +96,16 @@ PlasmoidItem {
             Layout.fillWidth: true
             text: root.online ? "Gäste können jetzt den QR-Code in der Desktop-App scannen." : "Starte die Desktop-App und drücke dort „Event starten“."
             wrapMode: Text.WordWrap
+        }
+        RowLayout {
+            visible: root.online
+            Layout.fillWidth: true
+            Image { source: root.serverUrl + "/local-qr.png"; sourceSize.width: 92; sourceSize.height: 92; Layout.preferredWidth: 92; Layout.preferredHeight: 92 }
+            ColumnLayout {
+                QQC2.Label { text: root.fileCount + " Dateien"; font.bold: true }
+                QQC2.Label { text: root.albumCount + " aktive Alben" }
+                QQC2.Label { text: "QR-Code mit Gästen teilen"; opacity: .7 }
+            }
         }
         Item { Layout.fillHeight: true }
         GridLayout {

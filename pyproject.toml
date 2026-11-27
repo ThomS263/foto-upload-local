@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foto-upload-local"
-version = "0.2.0"
+version = "0.3.0"
 description = "Run Foto-Upload locally on a Linux laptop"
 requires-python = ">=3.11"
 license = {text = "AGPL-3.0-or-later"}
-dependencies = ["Flask>=3.1,<4", "Werkzeug>=3.1,<4", "qrcode[pil]>=8.2,<9", "Pillow>=12,<14", "itsdangerous>=2.2,<3", "pillow-heif>=1.1,<2"]
+dependencies = ["Flask>=3.1,<4", "Werkzeug>=3.1,<4", "qrcode[pil]>=8.2,<9", "Pillow>=12,<14", "itsdangerous>=2.2,<3", "pillow-heif>=1.1,<2", "PySide6>=6.10,<6.11"]
 
 [project.gui-scripts]
 foto-upload-local = "foto_upload_local.app:main"
@@ -19,4 +19,4 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 foto_upload = ["templates/*.html", "static/*"]
-foto_upload_local = ["icon.png"]
+foto_upload_local = ["icon.png", "main.qml"]
