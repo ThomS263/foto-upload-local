@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.thoms263.FotoUploadLocal</id>
+  <name>Foto-Upload Local</name>
+  <summary>Collect event photos directly over local Wi-Fi</summary>
+  <summary xml:lang="de">Eventfotos direkt über das lokale WLAN sammeln</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <description>
+    <p>Start a private photo upload server on your laptop, show a QR code and collect photos from guests on the same Wi-Fi.</p>
+    <p xml:lang="de">Starte einen privaten Foto-Upload-Server am Laptop, zeige einen QR-Code und sammle Bilder von Gästen im selben WLAN.</p>
+  </description>
+  <launchable type="desktop-id">org.thoms263.FotoUploadLocal.desktop</launchable>
+  <url type="homepage">https://github.com/ThomS263/foto-upload-local</url>
+  <url type="bugtracker">https://github.com/ThomS263/foto-upload-local/issues</url>
+  <developer id="io.github.thoms263"><name>ThomS263</name></developer>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.1.0" date="2026-11-27"/></releases>
+</component>

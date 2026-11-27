@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Foto-Upload Local
+Comment=Collect event photos over your local Wi-Fi
+Comment[de]=Eventfotos direkt über das lokale WLAN sammeln
+Exec=foto-upload-local
+Icon=org.thoms263.FotoUploadLocal
+Categories=Network;FileTransfer;Photography;
+Keywords=photos;upload;event;wifi;qr;
+Terminal=false
+StartupNotify=true
