@@ -129,7 +129,7 @@ class Backend(QObject):
                 messages.append(f"Port {port}: durch Foto-Upload belegt")
             else:
                 with socket.socket() as probe:
-                    probe.bind(("0.0.0.0", port))
+                    probe.bind((local_ip(), port))
                 messages.append(f"Port {port}: frei")
         except ValueError:
             messages.append("Port: bitte eine Zahl zwischen 1024 und 65535 eingeben")
@@ -178,7 +178,7 @@ class Backend(QObject):
                 return jsonify(ok=True, files=total,
                     albums=sum(not event["archived"] for event in events.values()))
 
-            self.server = make_server("0.0.0.0", port, self.flask_app, threaded=True)
+            self.server = make_server(local_ip(), port, self.flask_app, threaded=True)
             threading.Thread(target=self.server.serve_forever, daemon=True).start()
             if shutil.which("systemd-inhibit"):
                 self.inhibitor = subprocess.Popen([
