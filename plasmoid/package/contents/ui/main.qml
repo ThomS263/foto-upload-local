@@ -13,6 +13,7 @@ PlasmoidItem {
     property string message: "Noch nicht geprüft"
     property int fileCount: 0
     property int albumCount: 0
+    property string serverVersion: ""
     readonly property string serverUrl: {
         let value = Plasmoid.configuration.serverUrl.trim()
         while (value.endsWith("/")) value = value.slice(0, -1)
@@ -35,6 +36,7 @@ PlasmoidItem {
                         const data = JSON.parse(stats.responseText)
                         root.fileCount = data.files || 0
                         root.albumCount = data.albums || 0
+                        root.serverVersion = data.version || ""
                     }
                 }
                 stats.open("GET", serverUrl + "/local-status.json")
@@ -104,6 +106,7 @@ PlasmoidItem {
             ColumnLayout {
                 QQC2.Label { text: root.fileCount + " Dateien"; font.bold: true }
                 QQC2.Label { text: root.albumCount + " aktive Alben" }
+                QQC2.Label { text: root.serverVersion ? "Version " + root.serverVersion : ""; opacity: .7 }
                 QQC2.Label { text: "QR-Code mit Gästen teilen"; opacity: .7 }
             }
         }

@@ -18,6 +18,8 @@ from werkzeug.serving import make_server
 
 from foto_upload import create_app
 
+APP_VERSION = "0.5.0"
+
 
 def local_ip():
     probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -120,7 +122,11 @@ class Backend(QObject):
 
     @Slot()
     def diagnose(self):
-        messages = [f"Lokale Adresse: {local_ip()}"]
+        target = Path(self._folder).expanduser()
+        target.mkdir(parents=True, exist_ok=True)
+        usage = shutil.disk_usage(target)
+        messages = [f"Foto-Upload Local {APP_VERSION}", f"Lokale Adresse: {local_ip()}",
+                    f"Freier Speicher: {usage.free / 1_000_000_000:.1f} GB"]
         try:
             port = int(self._port)
             if not 1024 <= port <= 65535:
@@ -175,7 +181,7 @@ class Backend(QObject):
             def local_status():
                 events = store.events()
                 total = sum(count_media(store.folder(event)) for event in events.values())
-                return jsonify(ok=True, files=total,
+                return jsonify(ok=True, version=APP_VERSION, files=total,
                     albums=sum(not event["archived"] for event in events.values()))
 
             self.server = make_server(local_ip(), port, self.flask_app, threaded=True)
