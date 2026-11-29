@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-version="0.4.0"
+version="$(sed -n 's/^version = "\([^"]*\)"/\1/p' "$root/pyproject.toml" | head -n 1)"
+test -n "$version"
 mkdir -p "$root/dist"
 (
   cd "$root/plasmoid/package"
