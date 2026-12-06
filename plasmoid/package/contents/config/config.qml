@@ -2,5 +2,5 @@ import QtQuick
 import org.kde.plasma.configuration
 
 ConfigModel {
-    ConfigCategory { name: "Server"; icon: "network-server"; source: "configGeneral.qml" }
+    ConfigCategory { name: qsTr("Server"); icon: "network-server"; source: "configGeneral.qml" }
 }

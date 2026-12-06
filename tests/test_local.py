@@ -1,4 +1,7 @@
+import json
 from pathlib import Path
+import tomllib
+import xml.etree.ElementTree as ET
 
 from foto_upload import create_app
 from foto_upload_local.app import APP_VERSION, local_ip
@@ -16,4 +19,19 @@ def test_local_ip_is_an_address():
 
 
 def test_local_version_is_exposed():
-    assert APP_VERSION == "0.5.0"
+    assert APP_VERSION == "0.6.0"
+
+
+def test_release_versions_match():
+    root = Path(__file__).parents[1]
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    metadata = json.loads(
+        (root / "plasmoid/package/metadata.json").read_text(encoding="utf-8")
+    )
+    appstream = ET.parse(root / "data/org.thoms263.FotoUploadLocal.metainfo.xml")
+    latest_release = appstream.getroot().find("./releases/release")
+
+    assert project["project"]["version"] == APP_VERSION
+    assert metadata["KPlugin"]["Version"] == APP_VERSION
+    assert latest_release is not None
+    assert latest_release.attrib["version"] == APP_VERSION

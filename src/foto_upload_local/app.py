@@ -18,7 +18,7 @@ from werkzeug.serving import make_server
 
 from foto_upload import create_app
 
-APP_VERSION = "0.5.0"
+APP_VERSION = "0.6.0"
 
 
 def local_ip():

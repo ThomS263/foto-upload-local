@@ -4,7 +4,9 @@
 
 Foto-Upload Local startet die bewährte Foto-Upload-Webanwendung direkt auf einem Linux-Laptop. Gäste im selben WLAN scannen den angezeigten QR-Code und laden ihre Bilder ohne Cloud hoch.
 
-Version 0.4 verwendet Qt/Kirigami und bietet System-Tray, Schlafsperre, einen Einrichtungsbereich, gespeicherte Einstellungen, Netzwerkdiagnose, Autostart, Albumverwaltung, ZIP-Export und Live-Statistiken. Das Plasma-Widget zeigt QR-Code und Uploadzahlen über die lokale Serveradresse.
+Version 0.6.0 verwendet Qt/Kirigami und bietet System-Tray, Schlafsperre, einen Einrichtungsbereich, gespeicherte Einstellungen, Netzwerkdiagnose, Autostart, Albumverwaltung, ZIP-Export und Live-Statistiken. Das Plasma-Widget zeigt QR-Code, Serverversion und Uploadzahlen über die lokale Serveradresse und erklärt Verbindungsfehler verständlich.
+
+Das Plasma-Widget ist eine Fernbedienung und Statusanzeige. Für den eigentlichen Foto-Server muss die Desktop-App über `./install.sh` installiert sein.
 
 ## Installation unter KDE Plasma 6
 
